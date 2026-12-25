@@ -1,26 +1,86 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ray-primary: #102D35;
+  --ray-accent: #35C6A3;
+  --ray-highlight: #FF9678;
+  --ray-bg: #F5F8F6;
+  --ray-surface: #DDEBE6;
+  --ray-surface-card: #FFFFFF;
+  --ray-border: #C5D8D1;
+  --ray-text: #102D35;
+  --ray-text-muted: #466168;
+  --ray-on-primary: #F5F8F6;
+  --ray-on-accent: #0B2228;
+  --ray-radius: 0.75rem;
+  --ray-radius-btn: 0.5rem;
+  --ray-shadow-sm: 0 2px 10px rgba(16, 45, 53, 0.045);
+  --ray-shadow-md: 0 12px 32px rgba(16, 45, 53, 0.09);
+  --ray-font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
 }
+
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-petrol: var(--ray-primary);
+  --color-sea: var(--ray-accent);
+  --color-coral: var(--ray-highlight);
+  --color-softwhite: var(--ray-bg);
+  --color-mint: var(--ray-surface);
+
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-space-grotesk);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-space-grotesk), sans-serif;
+    letter-spacing: -0.035em;
+    font-weight: 600;
   }
 }
 
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--ray-bg);
+  color: var(--ray-text);
+  font-family: var(--ray-font-sans);
+}
+
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Printable / PDF export layout */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #102D35 !important;
+  }
+  .print-card {
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    break-inside: avoid;
+  }
+}
+
+@media (max-width: 1279px) {
+  body {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
 }
