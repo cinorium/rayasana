@@ -2,7 +2,7 @@ import React from "react";
 
 /** Original paper-cut scene: sun, layered mountains, hills and pines. Decorative only. */
 export function Landscape({ className = "" }: { className?: string }) {
-  const pines = [40, 78, 112, 1290, 1330, 1372, 1405];
+  const pines = [40, 78, 250, 292, 326, 1110, 1150, 1186, 1330, 1380];
   return (
     <svg viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true" className={className}>
       <defs>
