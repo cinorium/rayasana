@@ -32,6 +32,12 @@ export default function ForProfessionalsPage() {
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {[
             {
+              index: "00",
+              title: "Home Service Contractors",
+              body: "Show a price range for HVAC, roofing, solar, electrical and plumbing jobs, and receive the lead.",
+              href: "/solutions/home-services",
+            },
+            {
               index: "01",
               title: "Financial Advisors & Lenders",
               body: "Replace static rate tables with interactive PITI, PMI, and amortization modeling paired directly with consultation CTAs.",

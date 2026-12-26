@@ -1,37 +1,72 @@
 import { NextResponse } from "next/server";
+import { findClientById } from "@/config/clients";
+import { quoteCart, parseCartItems, describeQuote } from "@/config/pricing";
+import { deliverLead } from "@/lib/leads/deliver";
+import { CONTACT_EMAIL } from "@/lib/leads/submit";
+import { getPaymentProvider } from "@/lib/payments";
 
-/**
- * Documented Integration Point:
- * Currently validates and logs structured B2B inquiries and cart quote requests.
- * Replace or extend the persistence block below with your CRM webhook (HubSpot, Salesforce),
- * transactional email provider (Resend, Postmark), or database insert when credentials are configured.
- */
+const text = (value: unknown, max = 200) =>
+  typeof value === "string" ? value.trim().slice(0, max) : "";
+
 export async function POST(req: Request) {
+  let body: Record<string, unknown>;
   try {
-    const body = await req.json();
-    const email = typeof body?.email === "string" ? body.email.trim() : "";
-    const company = typeof body?.company === "string" ? body.company.trim() : "";
-
-    if (!email || !email.includes("@")) {
-      return NextResponse.json({ error: "A valid work email address is required." }, { status: 400 });
-    }
-    if (!company) {
-      return NextResponse.json({ error: "Company or firm name is required." }, { status: 400 });
-    }
-
-    const referenceId = `RAY-${Date.now().toString(36).toUpperCase()}`;
-
-    // Integration hook: e.g., if (process.env.CRM_WEBHOOK_URL) { await fetch(...) }
-    return NextResponse.json(
-      {
-        accepted: true,
-        referenceId,
-        integrationMode: process.env.CRM_WEBHOOK_URL ? "webhook" : "ready-for-crm-connection",
-        receivedAt: new Date().toISOString(),
-      },
-      { status: 201 }
-    );
+    body = await req.json();
   } catch {
     return NextResponse.json({ error: "Invalid request payload." }, { status: 400 });
   }
+
+  const email = text(body?.email);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return NextResponse.json({ error: "A valid email address is required." }, { status: 400 });
+  }
+  const referenceId = `RAY-${Date.now().toString(36).toUpperCase()}-${crypto.randomUUID().slice(0, 4).toUpperCase()}`;
+  // Honeypot filled in: accept quietly and drop.
+  if (text(body.website)) return NextResponse.json({ referenceId }, { status: 201 });
+
+  const source = text(body.source, 40);
+  const company = text(body.company);
+  const name = text(body.name) || company;
+  if (!name) {
+    return NextResponse.json({ error: "Your name or company is required." }, { status: 400 });
+  }
+
+  // Prices are always recalculated here; browser totals are never trusted.
+  const items = source === "order" ? parseCartItems(body.items) : [];
+  if (source === "order" && items.length === 0) {
+    return NextResponse.json({ error: "Your cart is empty." }, { status: 400 });
+  }
+  const quote = source === "order" ? quoteCart(items) : null;
+  const client = source === "tool-lead" ? findClientById(text(body.clientId, 80)) : undefined;
+
+  const subject =
+    source === "order"
+      ? "New order request"
+      : source === "tool-lead"
+        ? `Tool lead: ${text(body.tool, 60)}`
+        : `Business inquiry: ${text(body.industry, 60) || "General"}`;
+
+  const delivered = await deliverLead({
+    referenceId,
+    name,
+    email,
+    phone: text(body.phone, 40),
+    company,
+    subject,
+    body: [quote ? describeQuote(quote) : "", text(body.message, 4000)].filter(Boolean).join("\n\n") || "-",
+    notify: client?.licensed ? client.leadEmail : undefined,
+  });
+
+  if (!delivered) {
+    return NextResponse.json(
+      { error: `We could not receive this online. Please email ${client?.leadEmail ?? CONTACT_EMAIL}.` },
+      { status: 503 }
+    );
+  }
+
+  const checkout = quote
+    ? await getPaymentProvider().createCheckout({ referenceId, email, quote })
+    : undefined;
+
+  return NextResponse.json({ referenceId, checkout }, { status: 201 });
 }

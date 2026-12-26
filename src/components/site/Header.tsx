@@ -12,7 +12,7 @@ export function Header() {
   const pathname = usePathname();
   const [openMenu, setOpenMenu] = useState<DesktopMenuName>(null);
   const [mobilePanel, setMobilePanel] = useState<MobilePanelType>(null);
-  const { summary, setIsOpen } = useCart();
+  const { items, setIsOpen } = useCart();
 
   const closeMenus = () => {
     setOpenMenu(null);
@@ -45,14 +45,14 @@ export function Header() {
         openMenu={openMenu}
         onOpenMenuChange={setOpenMenu}
         onCloseMenus={closeMenus}
-        cartUnits={summary.totalUnits}
+        cartUnits={items.length}
         onOpenCart={() => setIsOpen(true)}
       />
 
       <MobileBottomNav
         pathname={pathname}
         activePanel={mobilePanel}
-        cartUnits={summary.totalUnits}
+        cartUnits={items.length}
         onTogglePanel={handleToggleMobilePanel}
         onCloseAll={closeMenus}
         onOpenCart={() => setIsOpen(true)}

@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --ray-primary: #102D35;
-  --ray-accent: #35C6A3;
-  --ray-highlight: #FF9678;
-  --ray-bg: #F5F8F6;
-  --ray-surface: #DDEBE6;
+  --ray-primary: #143C43;
+  --ray-accent: #4FA89A;
+  --ray-highlight: #F2A27A;
+  --ray-bg: #F8F1E4;
+  --ray-surface: #EFE5D3;
   --ray-surface-card: #FFFFFF;
-  --ray-border: #C5D8D1;
-  --ray-text: #102D35;
+  --ray-border: #DDD0B9;
+  --ray-text: #143C43;
   --ray-text-muted: #466168;
-  --ray-on-primary: #F5F8F6;
+  --ray-on-primary: #F8F1E4;
   --ray-on-accent: #0B2228;
   --ray-radius: 0.75rem;
   --ray-radius-btn: 0.5rem;
@@ -28,7 +28,7 @@
   --color-mint: var(--ray-surface);
 
   --font-sans: var(--font-inter);
-  --font-display: var(--font-space-grotesk);
+  --font-display: var(--font-fraunces);
 }
 
 
@@ -39,8 +39,8 @@
   h4,
   h5,
   h6 {
-    font-family: var(--font-space-grotesk), sans-serif;
-    letter-spacing: -0.035em;
+    font-family: var(--font-fraunces), Georgia, serif;
+    letter-spacing: -0.01em;
     font-weight: 600;
   }
 }
@@ -70,7 +70,7 @@ body {
   }
   body {
     background: #ffffff !important;
-    color: #102D35 !important;
+    color: #143C43 !important;
   }
   .print-card {
     box-shadow: none !important;

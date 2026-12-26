@@ -13,13 +13,15 @@ const footerGroups = [
         label: "Property Investment Calculator",
         href: "/tools/property-investment-calculator",
       },
-      { label: "Legal Fee Calculator", href: "/tools/legal-fee-calculator" },
+      { label: "HVAC Estimator", href: "/tools/hvac-estimator" },
+      { label: "Roofing Estimator", href: "/tools/roofing-estimator" },
       { label: "Explore All Tools", href: "/tools" },
     ],
   },
   {
     title: "Solutions",
     links: [
+      { label: "Home Services", href: "/solutions/home-services" },
       { label: "Finance & FinTech", href: "/solutions/finance" },
       { label: "Property & PropTech", href: "/solutions/property" },
       { label: "Legal & LegalTech", href: "/solutions/legal" },
@@ -65,7 +67,7 @@ export function Footer() {
 
               <p className="max-w-xs text-sm leading-7 text-white/70">
                 Professional digital tools, calculators, and embeddable
-                decision software for Finance, Property, and Legal professionals.
+                estimators for home services, finance, property and legal businesses.
               </p>
             </div>
 

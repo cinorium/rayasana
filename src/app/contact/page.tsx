@@ -1,29 +1,25 @@
 "use client";
 
 import React, { useState } from "react";
+import { submitInquiry } from "@/lib/leads/submit";
 
 export default function ContactPage() {
   const [company, setCompany] = useState("");
   const [email, setEmail] = useState("");
-  const [industry, setIndustry] = useState("Finance / FinTech");
+  const [industry, setIndustry] = useState("Home Services");
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState<{ ok: boolean; ref?: string; err?: string } | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const res = await fetch("/api/inquiries", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ source: "contact-page", company, email, industry, message }),
-    });
-    const data = await res.json();
+    const res = await submitInquiry({ source: "contact-page", company, email, industry, message });
     if (res.ok) {
-      setStatus({ ok: true, ref: data.referenceId });
+      setStatus({ ok: true, ref: res.referenceId });
       setCompany("");
       setEmail("");
       setMessage("");
     } else {
-      setStatus({ ok: false, err: data.error || "Unable to submit." });
+      setStatus({ ok: false, err: res.error });
     }
   };
 
@@ -77,6 +73,7 @@ export default function ContactPage() {
             onChange={(e) => setIndustry(e.target.value)}
             className="w-full rounded-lg border border-[var(--ray-border)] bg-white px-3.5 py-2.5 text-sm transition-colors focus:border-[var(--ray-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--ray-accent)]/25"
           >
+            <option>Home Services</option>
             <option>Finance / FinTech</option>
             <option>Property / PropTech</option>
             <option>Legal / LegalTech</option>

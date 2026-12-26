@@ -1,16 +1,16 @@
 import type { ThemeTokens } from "@/types/platform";
 
 export const RAYASANA_DEFAULT_THEME: ThemeTokens = {
-  primary: "#102D35",     // Deep Petrol
-  accent: "#35C6A3",      // Sea Green
-  highlight: "#FF9678",   // Warm Coral
-  bg: "#F5F8F6",          // Soft White
-  surface: "#DDEBE6",     // Pale Mint
+  primary: "#143C43",     // Deep Petrol
+  accent: "#4FA89A",      // Sea Green
+  highlight: "#F2A27A",   // Warm Coral
+  bg: "#F8F1E4",          // Soft White
+  surface: "#EFE5D3",     // Pale Mint
   surfaceCard: "#FFFFFF",
-  border: "#C5D8D1",
-  text: "#102D35",
+  border: "#DDD0B9",
+  text: "#143C43",
   textMuted: "#466168",
-  onPrimary: "#F5F8F6",
+  onPrimary: "#F8F1E4",
   onAccent: "#0B2228",
   radius: "0.75rem",
   radiusBtn: "0.5rem",

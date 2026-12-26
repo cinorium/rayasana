@@ -1,6 +1,6 @@
 
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Fraunces, Inter } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
 import { Header } from "@/components/site/Header";
@@ -14,9 +14,9 @@ const inter = Inter({
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
+const fraunces = Fraunces({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
+  variable: "--font-fraunces",
   display: "swap",
 });
 
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     template: "%s | Rayasana",
   },
   description:
-    "Rayasana builds customizable US calculators, financial utilities, and embeddable decision software for Finance, Property, and Legal professionals. A Cinorium Product Brand.",
+    "Embeddable estimators and calculators that capture leads for home services, finance, property and legal businesses. A Cinorium Product Brand.",
   alternates: { canonical: "/" },
   robots: isPrelaunchMode()
     ? {
@@ -60,7 +60,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
+    <html lang="en" className={`${inter.variable} ${fraunces.variable}`}>
       <body className="flex flex-col min-h-screen antialiased">
         <CartProvider>
           <Header />

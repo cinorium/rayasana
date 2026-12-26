@@ -1,5 +1,79 @@
 import type { IndustrySlug, ProductCatalogItem, ProductSlug } from "@/types/platform";
 
+type NewTool = [
+  slug: ProductSlug,
+  shortName: string,
+  title: string,
+  industry: IndustrySlug,
+  monthly: number,
+  lifetime: number,
+  summary: string,
+  features: string[],
+];
+
+const INDUSTRY_LABELS: Record<IndustrySlug, string> = {
+  finance: "Finance / FinTech",
+  property: "Property / PropTech",
+  legal: "Legal / LegalTech",
+  "home-services": "Home Services",
+};
+
+const NEW_TOOLS: NewTool[] = [
+  ["hvac-estimator", "HVAC Estimator", "HVAC Replacement Estimator", "home-services", 59, 900,
+    "Homeowners get a suggested system size and installed price range using your own rate per ton.",
+    ["Sizing from area, climate and insulation", "AC, furnace and heat pump options", "Your price per ton and ductwork price"]],
+  ["roofing-estimator", "Roofing Estimator", "Roof Replacement Estimator", "home-services", 59, 900,
+    "Turns home footprint, pitch and material into roofing squares and a price range.",
+    ["Asphalt, metal and tile", "Pitch and 10% waste allowance", "Your price per square and tear-off rate"]],
+  ["solar-savings-estimator", "Solar Estimator", "Solar Savings Estimator", "home-services", 59, 900,
+    "Estimates system size, net cost, first-year savings and simple payback from a monthly bill.",
+    ["Bill-based system sizing", "Editable sun hours and cost per watt", "Editable incentive percentage"]],
+  ["ev-charger-estimator", "EV & Panel Estimator", "EV Charger & Panel Estimator", "home-services", 39, 600,
+    "Prices a Level 2 charger install, wire run, panel upgrade, trenching and permit.",
+    ["Panel upgrade option", "Per-foot wiring price", "Itemized breakdown"]],
+  ["water-heater-estimator", "Water Heater Estimator", "Water Heater Replacement Estimator", "home-services", 39, 600,
+    "Compares tank, tankless and heat pump replacement pricing with a suggested size.",
+    ["Household-based sizing", "Relocation and line upgrade options", "Your installed prices"]],
+  ["refinance-calculator", "Refinance Calculator", "Refinance Break-Even Calculator", "finance", 49, 750,
+    "Shows borrowers their monthly savings, break-even month and lifetime interest difference.",
+    ["Current vs. new loan comparison", "Closing cost break-even", "Lifetime cost difference"]],
+  ["home-affordability-calculator", "Affordability Calculator", "Home Affordability Calculator", "finance", 49, 750,
+    "Estimates the maximum home price a buyer can carry from income, debts and down payment.",
+    ["Debt-to-income based", "Includes property tax and insurance", "Captures buyers before they apply"]],
+];
+
+const NEW_PRODUCTS: ProductCatalogItem[] = NEW_TOOLS.map(
+  ([slug, shortName, title, industry, monthlyPrice, baseLicensePrice, summary, keyFeatures]) => ({
+    slug,
+    shortName,
+    title,
+    industry,
+    industryLabel: INDUSTRY_LABELS[industry],
+    tagline: summary,
+    summary,
+    monthlyPrice,
+    baseLicensePrice,
+    featured: true,
+    keyFeatures,
+    howItWorks: [
+      { step: "1. Visitor enters details", detail: "A few simple fields, designed for phones." },
+      { step: "2. Sees an estimate", detail: "Calculated instantly from your own assumptions." },
+      { step: "3. You get the lead", detail: "Their contact details arrive with the estimate summary." },
+    ],
+    professionalBenefits: [
+      "Gives visitors a reason to leave their contact details.",
+      "Filters enquiries by budget before the first call.",
+      "Runs on your website with your name and colors.",
+    ],
+    customizationOptions: ["Your prices and defaults", "Your brand colors and name", "Your lead email address"],
+    relatedSlugs: [],
+    faqs: [
+      { question: "Are these our real prices?", answer: "The demo uses editable sample rates. Your licensed version uses the rates you give us." },
+      { question: "Is the result a binding quote?", answer: "No. Every result is labelled as an estimate that needs confirmation." },
+    ],
+  })
+);
+
 export const INDUSTRY_METADATA: Record<
   IndustrySlug,
   {
@@ -26,6 +100,14 @@ export const INDUSTRY_METADATA: Record<
       "Deliver interactive cash flow, cap rate, and financing analysis directly inside property portals, brokerage sites, and investor decks.",
     audience: ["Commercial & Residential Brokerages", "Real Estate Investment Platforms", "Property Management Firms"],
   },
+  "home-services": {
+    slug: "home-services",
+    name: "Home Services",
+    headline: "Instant estimate tools that turn visitors into booked jobs",
+    description:
+      "Give HVAC, roofing, solar, electrical and plumbing customers a price range on your website, and receive their contact details with the estimate they built.",
+    audience: ["HVAC Contractors", "Roofing Companies", "Solar Installers", "Electricians", "Plumbers"],
+  },
   legal: {
     slug: "legal",
     name: "Legal & LegalTech",
@@ -47,6 +129,7 @@ export const PRODUCT_CATALOG: ProductCatalogItem[] = [
     summary:
       "A configurable US residential mortgage suite supporting down payment dollar/percentage sync, automatic LTV-based PMI logic, escrow breakdown, full amortization schedules, and branded PDF reports.",
     baseLicensePrice: 1000,
+    monthlyPrice: 79,
     featured: true,
     keyFeatures: [
       "Synchronized down payment ($ and %) with instant Loan-to-Value (LTV) tracking",
@@ -94,6 +177,7 @@ export const PRODUCT_CATALOG: ProductCatalogItem[] = [
     summary:
       "Built for US real estate brokerages and PropTech platforms to analyze rental yield, vacancy, operating expenses, debt service, and optional non-guaranteed appreciation projections.",
     baseLicensePrice: 1150,
+    monthlyPrice: 89,
     featured: true,
     keyFeatures: [
       "Calculates Gross Rental Yield, Cap Rate, NOI, and Cash-on-Cash Return",
@@ -141,6 +225,7 @@ export const PRODUCT_CATALOG: ProductCatalogItem[] = [
     summary:
       "A professional fee transparency utility for US law firms supporting attorney/staff hourly rates, flat-fee service presets, itemized expenses, retainer reconciliation, and printable client summaries.",
     baseLicensePrice: 950,
+    monthlyPrice: 69,
     featured: true,
     keyFeatures: [
       "Supports Hourly, Fixed Fee, and Hybrid billing structures",
@@ -178,6 +263,7 @@ export const PRODUCT_CATALOG: ProductCatalogItem[] = [
       },
     ],
   },
+  ...NEW_PRODUCTS,
 ];
 
 export function getProductBySlug(slug: string): ProductCatalogItem | undefined {

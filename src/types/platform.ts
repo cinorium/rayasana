@@ -1,9 +1,16 @@
-export type IndustrySlug = "finance" | "property" | "legal";
+export type IndustrySlug = "finance" | "property" | "legal" | "home-services";
 
 export type ProductSlug =
   | "mortgage-calculator"
   | "property-investment-calculator"
-  | "legal-fee-calculator";
+  | "legal-fee-calculator"
+  | "hvac-estimator"
+  | "roofing-estimator"
+  | "solar-savings-estimator"
+  | "ev-charger-estimator"
+  | "water-heater-estimator"
+  | "refinance-calculator"
+  | "home-affordability-calculator";
 
 export interface ThemeTokens {
   primary: string;
@@ -62,6 +69,12 @@ export interface ClientConfig {
   features: ClientProductFeatures;
   defaults?: Record<string, number | string | boolean>;
   disclaimerOverride?: string;
+  /** Set for paying clients: removes the demo notice on embeds. */
+  licensed?: boolean;
+  /** Websites allowed to frame a licensed embed, e.g. "https://acme.com". */
+  allowedDomains?: string[];
+  /** Where leads captured by this client's tool are emailed. */
+  leadEmail?: string;
 }
 
 export interface ProductFaq {
@@ -77,7 +90,10 @@ export interface ProductCatalogItem {
   industryLabel: string;
   tagline: string;
   summary: string;
+  /** One-time license price (USD). */
   baseLicensePrice: number;
+  /** Hosted subscription price per month (USD). */
+  monthlyPrice: number;
   featured: boolean;
   keyFeatures: string[];
   howItWorks: { step: string; detail: string }[];
@@ -87,40 +103,13 @@ export interface ProductCatalogItem {
   faqs: ProductFaq[];
 }
 
-export interface PricingTier {
-  id: string;
-  name: string;
-  priceRangeLabel: string;
-  numericStartingPrice: number;
-  billingCycle: "one-time" | "monthly";
-  category: "licensing" | "customization" | "custom-dev" | "maintenance";
-  description: string;
-  inclusions: string[];
-  highlighted?: boolean;
-}
-
-export interface BundleDefinition {
-  id: string;
-  title: string;
-  industry: IndustrySlug;
-  description: string;
-  productCount: number;
-  includedItems: string[];
-  basePriceTotal: number;
-  discountRate: number;
-  finalPrice: number;
-}
+export type BillingPlan = "monthly" | "annual" | "lifetime";
 
 export interface CartItem {
   id: string;
   kind: "product" | "bundle";
   slugOrId: string;
-  title: string;
-  categoryLabel: string;
-  baseOneTimePrice: number;
-  customizationTierId: string;
-  customizationPrice: number;
-  maintenanceTierId: string | null;
-  maintenanceMonthlyPrice: number;
-  quantity: number;
+  billing: BillingPlan;
+  /** Done-for-you installation on the client's website. */
+  install: boolean;
 }
