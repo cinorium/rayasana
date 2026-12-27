@@ -21,7 +21,7 @@ export default function PricingPage() {
       <PageHero
         eyebrow="Pricing (USD)"
         title="Simple plans for each tool"
-        description={`Subscribe monthly or yearly, or buy a one-time license. Optional installation on your website is ${formatCurrency(INSTALL_PRICE)}.`}
+        description={`Subscribe monthly or yearly, or buy a one-time license.`}
       />
       <div className="mx-auto max-w-7xl space-y-12 px-4 py-12 sm:px-6">
         <div className="flex flex-wrap gap-2" role="group" aria-label="Billing plan">
@@ -37,6 +37,21 @@ export default function PricingPage() {
             </button>
           ))}
         </div>
+
+        <section className="grid gap-4 rounded-2xl border border-[var(--ray-border)] bg-white p-6 md:grid-cols-3">
+          <div>
+            <h2 className="font-display text-lg">Every plan includes</h2>
+            <p className="mt-1 text-sm text-[var(--ray-text-muted)]">The tool set up with your prices, colors and lead email, plus the code to add it to your website.</p>
+          </div>
+          <div>
+            <h2 className="font-display text-lg">Add it yourself: free</h2>
+            <p className="mt-1 text-sm text-[var(--ray-text-muted)]">Copy the code and paste it into a page. Suits you if you or your web person can edit the site.</p>
+          </div>
+          <div>
+            <h2 className="font-display text-lg">We install it: {formatCurrency(INSTALL_PRICE)} once</h2>
+            <p className="mt-1 text-sm text-[var(--ray-text-muted)]">We add it to your website and check it on phone and desktop. Tick the option in your cart.</p>
+          </div>
+        </section>
 
         <section className="space-y-5">
           <h2 className="font-display text-2xl">Bundles</h2>

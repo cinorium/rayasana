@@ -76,9 +76,14 @@ export function CartPanel() {
                       </select>
                       <span className="text-sm font-semibold tabular-nums">{formatCurrency(line.price)}</span>
                     </div>
-                    <label className="flex items-center gap-2 text-xs">
-                      <input type="checkbox" checked={line.install} onChange={(e) => updateItem(line.id, { install: e.target.checked })} />
-                      Install it on my website (+{formatCurrency(INSTALL_PRICE)} once)
+                    <label className="flex items-start gap-2 text-xs">
+                      <input type="checkbox" className="mt-0.5" checked={line.install} onChange={(e) => updateItem(line.id, { install: e.target.checked })} />
+                      <span>
+                        <span className="font-semibold">Optional: we install it for you (+{formatCurrency(INSTALL_PRICE)} once)</span>
+                        <span className="block text-[var(--ray-text-muted)]">
+                          Leave unticked to paste our ready-made code into your website yourself, at no extra cost.
+                        </span>
+                      </span>
                     </label>
                   </li>
                 ))}
