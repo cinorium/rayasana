@@ -33,6 +33,7 @@ const footerGroups = [
     links: [
       { label: "Embed a Tool", href: "/embed-a-tool" },
       { label: "Pricing & Bundles", href: "/pricing" },
+      { label: "Blog", href: "/blog" },
       { label: "About Rayasana", href: "/about" },
       { label: "Business Inquiries", href: "/contact" },
     ],
