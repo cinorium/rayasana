@@ -150,6 +150,7 @@ export function ProductShell({
             </p>
           )}
         </div>
+        {client.cta.href && (
         <Link
           href={client.cta.href}
           className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold shrink-0 transition hover:opacity-90"
@@ -164,6 +165,7 @@ export function ProductShell({
           <span>{client.cta.label}</span>
           <ArrowRight className="w-4 h-4" />
         </Link>
+        )}
       </div>
 
       {/* Mandatory Estimate Disclosure */}

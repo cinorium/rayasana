@@ -3,13 +3,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, Check, ChevronRight } from "lucide-react";
 import { getProductBySlug, PRODUCT_CATALOG } from "@/config/catalog";
-import { getClientConfig, getClientsForProduct } from "@/config/clients";
+import { getClientConfig, getClientsForProduct, personalizeDemo } from "@/config/clients";
 import { ToolRenderer } from "@/components/tools/ToolRenderer";
+import { JsonLd } from "@/components/site/JsonLd";
 import { AddProductToCartButton } from "@/components/site/AddProductToCartButton";
 
 type Props = {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ client?: string }>;
+  searchParams: Promise<{ client?: string; company?: string; color?: string }>;
 };
 
 export async function generateStaticParams() {
@@ -29,32 +30,43 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ToolDetailPage({ params, searchParams }: Props) {
   const { slug } = await params;
-  const { client: clientParam } = await searchParams;
+  const { client: clientParam, company, color } = await searchParams;
   const product = getProductBySlug(slug);
   if (!product) notFound();
 
-  const activeClient = getClientConfig(product.slug, clientParam);
+  const activeClient = personalizeDemo(getClientConfig(product.slug, clientParam), company, color);
   const availablePresets = getClientsForProduct(product.slug);
   const relatedProducts = product.relatedSlugs
     .map((s) => getProductBySlug(s))
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
+  const url = `https://rayasana.cinorium.com/tools/${product.slug}`;
   const structuredData = {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: `Rayasana ${product.title}`,
-    applicationCategory: "BusinessApplication",
-    operatingSystem: "Web",
-    description: product.summary,
-    brand: { "@type": "Brand", name: "Rayasana" },
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        name: `Rayasana ${product.title}`,
+        url,
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Web",
+        description: product.summary,
+        brand: { "@type": "Brand", name: "Rayasana" },
+        offers: { "@type": "Offer", price: product.monthlyPrice, priceCurrency: "USD" },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Tools", item: "https://rayasana.cinorium.com/tools" },
+          { "@type": "ListItem", position: 2, name: product.title, item: url },
+        ],
+      },
+    ],
   };
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-12">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-      />
+      <JsonLd data={structuredData} />
 
       {/* Introduction */}
       <header className="flex flex-col justify-between gap-6 border-b pb-8 lg:flex-row lg:items-end" style={{ borderColor: "var(--ray-border)" }}>

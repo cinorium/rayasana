@@ -1,151 +1,137 @@
-import type { BundleDefinition, PricingTier } from "@/types/platform";
+import type { BillingPlan, CartItem } from "@/types/platform";
+import { PRODUCT_CATALOG, getProductBySlug } from "./catalog";
 
-export const PRICING_TIERS: PricingTier[] = [
+export const INSTALL_PRICE = 149;
+/** Annual plans are billed as this many months. */
+export const ANNUAL_MONTHS = 10;
+
+export const PLAN_LABELS: Record<BillingPlan, string> = {
+  monthly: "Monthly",
+  annual: "Yearly (2 months free)",
+  lifetime: "One-time license",
+};
+
+export interface Bundle {
+  id: string;
+  title: string;
+  description: string;
+  slugs: string[];
+  discountRate: number;
+}
+
+export const BUNDLES: Bundle[] = [
   {
-    id: "standard-setup",
-    name: "Standard Setup",
-    priceRangeLabel: "$499–$799",
-    numericStartingPrice: 499,
-    billingCycle: "one-time",
-    category: "licensing",
-    description:
-      "Fast deployment of a flagship Rayasana tool with your logo, brand colors, and standard CTA configuration.",
-    inclusions: [
-      "Single product commercial license",
-      "Brand token styling (colors, radius, logo slot)",
-      "Responsive embed snippet & documentation",
-      "Printable report branding",
-    ],
+    id: "home-services-suite",
+    title: "Home Services Suite",
+    description: "All five contractor estimators for multi-trade companies.",
+    slugs: PRODUCT_CATALOG.filter((p) => p.industry === "home-services").map((p) => p.slug),
+    discountRate: 0.25,
   },
   {
-    id: "professional-customization",
-    name: "Professional Customization",
-    priceRangeLabel: "$900–$1,500",
-    numericStartingPrice: 900,
-    billingCycle: "one-time",
-    category: "customization",
-    highlighted: true,
-    description:
-      "Tailored field defaults, optional module toggling, custom copy/disclaimers, and CRM/CTA lead routing.",
-    inclusions: [
-      "Isolated client configuration preset",
-      "Custom field visibility & default assumptions",
-      "Custom results layout (split or stacked)",
-      "Webhook / lead-capture CTA wiring",
-    ],
+    id: "lending-suite",
+    title: "Lending Suite",
+    description: "Payment, affordability and refinance tools for mortgage teams.",
+    slugs: ["mortgage-calculator", "home-affordability-calculator", "refinance-calculator"],
+    discountRate: 0.15,
   },
   {
-    id: "advanced-custom",
-    name: "Advanced Custom Implementation",
-    priceRangeLabel: "$1,800–$3,500+",
-    numericStartingPrice: 1800,
-    billingCycle: "one-time",
-    category: "custom-dev",
-    description:
-      "Dedicated client instance, bespoke calculation rules, multi-step workflows, or API integration.",
-    inclusions: [
-      "Custom calculation modules & validation rules",
-      "Standalone Vercel/GitHub deployment package",
-      "Custom analytics & CRM integration hooks",
-      "Dedicated QA & performance tuning",
-    ],
-  },
-  {
-    id: "ongoing-maintenance",
-    name: "Ongoing Maintenance",
-    priceRangeLabel: "$49–$149/month",
-    numericStartingPrice: 49,
-    billingCycle: "monthly",
-    category: "maintenance",
-    description:
-      "Managed hosting, security updates, browser compatibility checks, and minor assumption updates.",
-    inclusions: [
-      "Hosted embed availability & SSL",
-      "Framework & dependency security patches",
-      "Quarterly config/rate assumption updates",
-      "Priority email support",
-    ],
+    id: "all-access",
+    title: "All Access",
+    description: "Every Rayasana tool under one plan.",
+    slugs: PRODUCT_CATALOG.map((p) => p.slug),
+    discountRate: 0.4,
   },
 ];
 
-/**
- * Configurable bundle discount schedule.
- * Clamped safely between 0 and 0.40 to prevent unintended negative totals.
- */
-export const BUNDLE_DISCOUNT_RULES: Record<number, number> = {
-  1: 0,
-  2: 0.05, // 5% off two products
-  3: 0.1,  // 10% off three products
-};
-
-export function calculateBundlePrice(basePriceTotal: number, productCount: number) {
-  const safeBase = Math.max(0, basePriceTotal);
-  const rawRate = BUNDLE_DISCOUNT_RULES[productCount] ?? (productCount >= 3 ? 0.1 : 0);
-  const discountRate = Math.min(0.4, Math.max(0, rawRate));
-  const discountAmount = Math.round(safeBase * discountRate);
-  const finalPrice = Math.max(0, safeBase - discountAmount);
-  return { discountRate, discountAmount, finalPrice };
+export function planPrice(monthly: number, lifetime: number, billing: BillingPlan) {
+  if (billing === "monthly") return monthly;
+  if (billing === "annual") return monthly * ANNUAL_MONTHS;
+  return lifetime;
 }
 
-function makeBundle(
-  id: string,
-  title: string,
-  industry: BundleDefinition["industry"],
-  description: string,
-  productCount: number,
-  unitPrice: number,
-  includedItems: string[]
-): BundleDefinition {
-  const basePriceTotal = unitPrice * productCount;
-  const { discountRate, finalPrice } = calculateBundlePrice(basePriceTotal, productCount);
+export function priceFor(kind: CartItem["kind"], slugOrId: string, billing: BillingPlan) {
+  if (kind === "product") {
+    const p = getProductBySlug(slugOrId);
+    return p ? { title: p.title, price: planPrice(p.monthlyPrice, p.baseLicensePrice, billing) } : null;
+  }
+  const bundle = BUNDLES.find((b) => b.id === slugOrId);
+  if (!bundle) return null;
+  const full = bundle.slugs.reduce((total, slug) => {
+    const p = getProductBySlug(slug);
+    return total + (p ? planPrice(p.monthlyPrice, p.baseLicensePrice, billing) : 0);
+  }, 0);
+  return { title: bundle.title, price: Math.round(full * (1 - bundle.discountRate)) };
+}
+
+export interface QuoteLine extends CartItem {
+  title: string;
+  price: number;
+}
+
+export interface Quote {
+  lines: QuoteLine[];
+  discountRate: number;
+  monthly: number;
+  annual: number;
+  /** One-time charges: lifetime licenses and installation. */
+  oneTime: number;
+}
+
+/** Multi-tool discount applies to individually chosen tools, not bundles. */
+export function quoteCart(items: CartItem[]): Quote {
+  const lines: QuoteLine[] = [];
+  for (const item of items) {
+    const found = priceFor(item.kind, item.slugOrId, item.billing);
+    if (found) lines.push({ ...item, ...found });
+  }
+  const tools = lines.filter((l) => l.kind === "product").length;
+  const discountRate = tools >= 3 ? 0.1 : tools === 2 ? 0.05 : 0;
+  const total = (billing: BillingPlan) =>
+    Math.round(
+      lines
+        .filter((l) => l.billing === billing)
+        .reduce((sum, l) => sum + l.price * (l.kind === "product" ? 1 - discountRate : 1), 0)
+    );
+  const install = lines.filter((l) => l.install).length * INSTALL_PRICE;
   return {
-    id,
-    title,
-    industry,
-    description,
-    productCount,
-    includedItems,
-    basePriceTotal,
+    lines,
     discountRate,
-    finalPrice,
+    monthly: total("monthly"),
+    annual: total("annual"),
+    oneTime: total("lifetime") + install,
   };
 }
 
-export const PRODUCT_BUNDLES: BundleDefinition[] = [
-  makeBundle(
-    "mortgage-tool-bundle-2",
-    "Mortgage Tool Bundle (2 Tools)",
-    "finance",
-    "US Mortgage Calculator paired with an additional Finance & Lending module (e.g., Refinance or Affordability extension).",
-    2,
-    1000,
-    ["US Mortgage Calculator", "Secondary Lending Module (5% Bundle Savings)"]
-  ),
-  makeBundle(
-    "complete-mortgage-suite-3",
-    "Complete Mortgage Suite (3 Tools)",
-    "finance",
-    "Three-product Finance suite for lenders and advisory teams with transparent 10% multi-tool savings.",
-    3,
-    1000,
-    ["US Mortgage Calculator", "Property Investment Analysis", "Refinance / Closing Cost Module"]
-  ),
-  makeBundle(
-    "proptech-investor-bundle-2",
-    "PropTech Investor Bundle (2 Tools)",
-    "property",
-    "Combines Property Investment Calculator and Mortgage Calculator for residential & commercial brokerages.",
-    2,
-    1075,
-    ["Property Investment Calculator", "US Mortgage Calculator"]
-  ),
-  makeBundle(
-    "cross-industry-suite-3",
-    "Full Rayasana 3-Industry Suite",
-    "legal",
-    "All three flagship tools—Finance, Property, and Legal—licensed together with 10% suite savings.",
-    3,
-    1033,
-    ["US Mortgage Calculator", "Property Investment Calculator", "Legal Fee Calculator"]
-  ),
-];
+/** Validates untrusted cart data from storage or a request body. */
+export function parseCartItems(input: unknown): CartItem[] {
+  if (!Array.isArray(input)) return [];
+  const seen = new Set<string>();
+  const items: CartItem[] = [];
+  for (const raw of input.slice(0, 30)) {
+    if (!raw || (raw.kind !== "product" && raw.kind !== "bundle")) continue;
+    if (!["monthly", "annual", "lifetime"].includes(raw.billing)) continue;
+    const id = `${raw.kind}:${raw.slugOrId}`;
+    if (seen.has(id) || !priceFor(raw.kind, raw.slugOrId, raw.billing)) continue;
+    seen.add(id);
+    items.push({ id, kind: raw.kind, slugOrId: raw.slugOrId, billing: raw.billing, install: Boolean(raw.install) });
+  }
+  return items;
+}
+
+export function describeQuote(quote: Quote): string {
+  return [
+    ...quote.lines.map(
+      (l) => `- ${l.title} (${PLAN_LABELS[l.billing]}) $${l.price}${l.install ? ` + installation $${INSTALL_PRICE}` : ""}`
+    ),
+    `Multi-tool discount: ${Math.round(quote.discountRate * 100)}%`,
+    `Due monthly: $${quote.monthly} | Due yearly: $${quote.annual} | Due once: $${quote.oneTime}`,
+  ].join("\n");
+}
+
+/** Multi-tool discount rate, kept for the standalone helper used by tests. */
+export function calculateBundlePrice(basePriceTotal: number, productCount: number) {
+  const safeBase = Math.max(0, basePriceTotal);
+  const discountRate = productCount >= 3 ? 0.1 : productCount === 2 ? 0.05 : 0;
+  const discountAmount = Math.round(safeBase * discountRate);
+  return { discountRate, discountAmount, finalPrice: safeBase - discountAmount };
+}

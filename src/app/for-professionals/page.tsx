@@ -3,9 +3,9 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "For Professionals",
+  title: "Lead Generation Tools for Professionals",
   description:
-    "How US lenders, real estate brokerages, and law firms deploy Rayasana tools to educate clients and capture qualified consultations.",
+    "How contractors, lenders, brokerages and law firms use estimate calculators on their websites to capture qualified leads.",
   alternates: { canonical: "/for-professionals" },
 };
 
@@ -31,6 +31,12 @@ export default function ForProfessionalsPage() {
       <div className="mx-auto max-w-6xl px-5 py-12 sm:px-6 sm:py-16">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {[
+            {
+              index: "00",
+              title: "Home Service Contractors",
+              body: "Show a price range for HVAC, roofing, solar, electrical and plumbing jobs, and receive the lead.",
+              href: "/solutions/home-services",
+            },
             {
               index: "01",
               title: "Financial Advisors & Lenders",

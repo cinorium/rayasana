@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About",
+  title: "About Rayasana",
   description:
-    "Rayasana is a professional digital tools and software brand owned by Cinorium, serving Finance, Property, and Legal businesses.",
+    "Rayasana is a Cinorium product brand building embeddable estimate calculators for service businesses.",
   alternates: { canonical: "/about" },
 };
 
@@ -21,7 +21,8 @@ export default function AboutPage() {
           </h1>
           <p className="max-w-2xl text-[15px] leading-7 sm:text-base" style={{ color: "var(--ray-text-muted)" }}>
             Rayasana develops professional digital tools, interactive calculators, and customizable
-            decision software for businesses and advisory teams across the United States.
+            estimate tools for businesses, with a focus on international markets. We are a tool
+            provider: the businesses that use our tools deliver the services, quotes and advice.
           </p>
         </div>
       </section>

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Embed a Tool",
+  title: "Add a Calculator to Your Website",
   description:
-    "Generate responsive iframe embed snippets and configure isolated client presets for Rayasana calculators and decision tools.",
+    "Add a Rayasana calculator to WordPress, Webflow or a custom website with one iframe snippet.",
   alternates: { canonical: "/embed-a-tool" },
 };
 

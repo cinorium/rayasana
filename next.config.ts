@@ -46,10 +46,6 @@ const nextConfig: NextConfig = {
             key: "Referrer-Policy",
             value: "strict-origin-when-cross-origin",
           },
-          {
-            key: "Content-Security-Policy",
-            value: `frame-ancestors ${process.env.EMBED_ALLOWED_ORIGINS || "*"};`,
-          },
           ...(isPrelaunch ? prelaunchRobotsHeader : []),
         ],
       },

@@ -13,13 +13,15 @@ const footerGroups = [
         label: "Property Investment Calculator",
         href: "/tools/property-investment-calculator",
       },
-      { label: "Legal Fee Calculator", href: "/tools/legal-fee-calculator" },
+      { label: "HVAC Estimator", href: "/tools/hvac-estimator" },
+      { label: "Roofing Estimator", href: "/tools/roofing-estimator" },
       { label: "Explore All Tools", href: "/tools" },
     ],
   },
   {
     title: "Solutions",
     links: [
+      { label: "Home Services", href: "/solutions/home-services" },
       { label: "Finance & FinTech", href: "/solutions/finance" },
       { label: "Property & PropTech", href: "/solutions/property" },
       { label: "Legal & LegalTech", href: "/solutions/legal" },
@@ -31,6 +33,7 @@ const footerGroups = [
     links: [
       { label: "Embed a Tool", href: "/embed-a-tool" },
       { label: "Pricing & Bundles", href: "/pricing" },
+      { label: "Blog", href: "/blog" },
       { label: "About Rayasana", href: "/about" },
       { label: "Business Inquiries", href: "/contact" },
     ],
@@ -64,8 +67,9 @@ export function Footer() {
               </h2>
 
               <p className="max-w-xs text-sm leading-7 text-white/70">
-                Professional digital tools, calculators, and embeddable
-                decision software for Finance, Property, and Legal professionals.
+                Rayasana is a product of Cinorium. We build embeddable calculators and
+                estimators that businesses add to their own websites. We do not provide
+                the underlying services or quotes ourselves.
               </p>
             </div>
 
@@ -112,7 +116,10 @@ export function Footer() {
         <div className="mt-14 border-t border-white/15 pt-6">
           <div className="flex flex-col gap-4 text-xs text-white/55 md:flex-row md:items-center md:justify-between">
             <p>
-              © {new Date().getFullYear()} Rayasana. All rights reserved.
+              © {new Date().getFullYear()} Rayasana. All rights reserved.{" "}
+              <Link href="/terms" className="ml-2 underline">Terms</Link>
+              <Link href="/refund-policy" className="ml-3 underline">Refunds</Link>
+              <Link href="/privacy" className="ml-3 underline">Privacy</Link>
             </p>
 
             <p className="max-w-xl leading-relaxed md:text-right">

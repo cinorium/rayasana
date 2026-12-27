@@ -1,4 +1,5 @@
 import type { ClientConfig, ProductSlug } from "@/types/platform";
+import { ESTIMATORS, type EstimatorSlug } from "../lib/estimators/definitions";
 
 const CLIENT_PRESETS: Record<string, ClientConfig> = {
   "rayasana-mortgage": {
@@ -192,20 +193,57 @@ const CLIENT_PRESETS: Record<string, ClientConfig> = {
   },
 };
 
+// Paying clients are added here, for example:
+// "acme-hvac": {
+//   id: "acme-hvac", name: "Acme Heating", productSlug: "hvac-estimator",
+//   licensed: true, allowedDomains: ["https://acmeheating.com"], leadEmail: "owner@acmeheating.com",
+//   theme: { primary: "#14324A" }, branding: { companyName: "Acme Heating" },
+//   cta: { label: "Book a visit", href: "https://acmeheating.com/contact" },
+//   features: { enablePrintReport: true }, defaults: { ratePerTon: 3100 },
+// },
+for (const slug of Object.keys(ESTIMATORS) as EstimatorSlug[]) {
+  CLIENT_PRESETS[`rayasana-${slug}`] = {
+    id: `rayasana-${slug}`,
+    name: "Rayasana Demo",
+    productSlug: slug,
+    theme: {},
+    branding: { companyName: "Rayasana", showPoweredBy: false },
+    cta: {
+      label: "Get this on your website",
+      href: `/pricing?product=${slug}`,
+      description: "Use this tool on your own website with your prices and branding.",
+      variant: "accent",
+    },
+    features: { enablePrintReport: true, resultsLayout: "split" },
+  };
+}
+
 export const DEFAULT_CLIENT_BY_PRODUCT: Record<ProductSlug, string> = {
   "mortgage-calculator": "rayasana-mortgage",
   "property-investment-calculator": "rayasana-property",
   "legal-fee-calculator": "rayasana-legal",
+  "hvac-estimator": "rayasana-hvac-estimator",
+  "roofing-estimator": "rayasana-roofing-estimator",
+  "solar-savings-estimator": "rayasana-solar-savings-estimator",
+  "ev-charger-estimator": "rayasana-ev-charger-estimator",
+  "water-heater-estimator": "rayasana-water-heater-estimator",
+  "refinance-calculator": "rayasana-refinance-calculator",
+  "home-affordability-calculator": "rayasana-home-affordability-calculator",
 };
 
 export function getClientConfig(productSlug: ProductSlug, clientId?: string | null): ClientConfig {
-  if (clientId && CLIENT_PRESETS[clientId]) {
+  if (clientId && Object.hasOwn(CLIENT_PRESETS, clientId)) {
     const candidate = CLIENT_PRESETS[clientId];
     if (candidate.productSlug === productSlug) {
       return candidate;
     }
   }
   return CLIENT_PRESETS[DEFAULT_CLIENT_BY_PRODUCT[productSlug]];
+}
+
+/** Server and client safe lookup by preset id. */
+export function findClientById(clientId?: string | null): ClientConfig | undefined {
+  return clientId && Object.hasOwn(CLIENT_PRESETS, clientId) ? CLIENT_PRESETS[clientId] : undefined;
 }
 
 export function getClientsForProduct(productSlug: ProductSlug): ClientConfig[] {
@@ -232,5 +270,20 @@ export function createClientFromPreset(
     cta: { ...base.cta, ...overrides.cta },
     features: { ...base.features, ...overrides.features },
     defaults: { ...base.defaults, ...overrides.defaults },
+  };
+}
+
+/** Previews a demo with a prospect's name and color, for outreach links. */
+export function personalizeDemo(client: ClientConfig, company?: unknown, color?: unknown): ClientConfig {
+  if (client.licensed) return client;
+  const name = typeof company === "string" ? company.trim().slice(0, 40) : "";
+  const hex = typeof color === "string" && /^[0-9a-f]{6}$/i.test(color) ? `#${color}` : "";
+  if (!name && !hex) return client;
+  return {
+    ...client,
+    theme: { ...client.theme, ...(hex ? { primary: hex } : {}) },
+    branding: name
+      ? { companyName: name, wordmarkText: name, showPoweredBy: true }
+      : client.branding,
   };
 }
