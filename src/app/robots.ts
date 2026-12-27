@@ -18,7 +18,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/embed/", "/api/"],
+        disallow: ["/embed/", "/api/", "/admin", "/renew"],
       },
     ],
     sitemap: "https://rayasana.cinorium.com/sitemap.xml",

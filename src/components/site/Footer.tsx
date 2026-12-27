@@ -115,7 +115,10 @@ export function Footer() {
         <div className="mt-14 border-t border-white/15 pt-6">
           <div className="flex flex-col gap-4 text-xs text-white/55 md:flex-row md:items-center md:justify-between">
             <p>
-              © {new Date().getFullYear()} Rayasana. All rights reserved.
+              © {new Date().getFullYear()} Rayasana. All rights reserved.{" "}
+              <Link href="/terms" className="ml-2 underline">Terms</Link>
+              <Link href="/refund-policy" className="ml-3 underline">Refunds</Link>
+              <Link href="/privacy" className="ml-3 underline">Privacy</Link>
             </p>
 
             <p className="max-w-xl leading-relaxed md:text-right">

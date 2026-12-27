@@ -53,6 +53,11 @@ export default function PricingPage() {
           </div>
         </section>
 
+        <p className="rounded-2xl bg-[var(--ray-surface)] p-5 text-sm leading-7">
+          <b>Payment in advance.</b> Order, pay the invoice we email you, and we switch your tool on. Renew before the paid period ends; after a short grace period an unpaid tool switches off until payment is confirmed. See our{" "}
+          <a href="/terms" className="underline">Terms</a> and <a href="/refund-policy" className="underline">Refund Policy</a>.
+        </p>
+
         <section className="space-y-5">
           <h2 className="font-display text-2xl">Bundles</h2>
           <div className="grid gap-5 md:grid-cols-3">

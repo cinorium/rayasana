@@ -106,7 +106,9 @@ export function CartPanel() {
 
               <form onSubmit={onSubmit} className="space-y-3">
                 <h3 className="text-sm font-bold">Place your order request</h3>
-                <p className="text-xs opacity-75">No online payment. We confirm the details and send an invoice by email.</p>
+                <p className="text-xs opacity-75">Payment in advance: we email an invoice, and your tool is switched on after payment is confirmed. By ordering you accept our{" "}
+                  <a href="/terms" target="_blank" className="underline">Terms</a> and{" "}
+                  <a href="/refund-policy" target="_blank" className="underline">Refund Policy</a>.</p>
                 <input required className={input} placeholder="Company name" aria-label="Company name" value={company} onChange={(e) => setCompany(e.target.value)} />
                 <input required type="email" className={input} placeholder="Work email" aria-label="Work email" value={email} onChange={(e) => setEmail(e.target.value)} />
                 <textarea rows={2} className={input} placeholder="Website address and anything we should know" aria-label="Notes" value={notes} onChange={(e) => setNotes(e.target.value)} />

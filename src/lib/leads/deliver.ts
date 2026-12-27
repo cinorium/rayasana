@@ -1,7 +1,6 @@
 import "server-only";
 
-import { createAdminClient } from "@/lib/supabase/admin";
-import { isSupabaseConfigured } from "@/lib/supabase/env";
+import { addInquiry, isStoreConfigured } from "@/lib/accounts/store";
 
 export interface Lead {
   referenceId: string;
@@ -15,9 +14,9 @@ export interface Lead {
   notify?: string;
 }
 
-async function saveToSupabase(lead: Lead) {
-  if (!isSupabaseConfigured() || !process.env.SUPABASE_SERVICE_ROLE_KEY) return false;
-  const { error } = await createAdminClient().from("inquiries").insert({
+async function saveToDatabase(lead: Lead) {
+  if (!isStoreConfigured()) return false;
+  await addInquiry({
     reference_id: lead.referenceId,
     name: lead.name,
     email: lead.email,
@@ -26,7 +25,6 @@ async function saveToSupabase(lead: Lead) {
     category_or_product: lead.subject,
     description: lead.body,
   });
-  if (error) throw new Error(error.message);
   return true;
 }
 
@@ -66,9 +64,10 @@ async function sendEmail(lead: Lead) {
 
 /** True only when at least one channel actually accepted the lead. */
 export async function deliverLead(lead: Lead): Promise<boolean> {
-  const results = await Promise.allSettled([saveToSupabase(lead), postWebhook(lead), sendEmail(lead)]);
+  const results = await Promise.allSettled([saveToDatabase(lead), postWebhook(lead), sendEmail(lead)]);
   for (const r of results) {
     if (r.status === "rejected") console.error("Lead delivery failed", lead.referenceId, r.reason);
   }
+  // A client's lead only counts as delivered if it was stored or emailed.
   return results.some((r) => r.status === "fulfilled" && r.value);
 }

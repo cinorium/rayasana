@@ -7,6 +7,7 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { CartPanel } from "@/components/site/CartPanel";
 import { CartToast } from "@/components/site/CartToast";
+import { SiteChrome } from "@/components/site/SiteChrome";
 import { JsonLd } from "@/components/site/JsonLd";
 import { isPrelaunchMode } from "@/lib/launch";
 
@@ -76,11 +77,13 @@ export default function RootLayout({
           }}
         />
         <CartProvider>
-          <Header />
+          <SiteChrome><Header /></SiteChrome>
           <main className="flex-1">{children}</main>
-          <Footer />
-          <CartPanel />
-          <CartToast />
+          <SiteChrome>
+            <Footer />
+            <CartPanel />
+            <CartToast />
+          </SiteChrome>
         </CartProvider>
       </body>
     </html>

@@ -19,6 +19,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/pricing",
     "/about",
     "/contact",
+    "/terms",
+    "/refund-policy",
+    "/privacy",
   ].map((path) => ({ url: `${base}${path}` }));
 
   const toolRoutes = PRODUCT_CATALOG.map((p) => ({

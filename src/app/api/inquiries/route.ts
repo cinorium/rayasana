@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { findClientById } from "@/config/clients";
+import { accountStatus, isServing } from "@/lib/accounts/status";
+import { getAccount } from "@/lib/accounts/store";
 import { quoteCart, parseCartItems, describeQuote } from "@/config/pricing";
 import { deliverLead } from "@/lib/leads/deliver";
 import { CONTACT_EMAIL } from "@/lib/leads/submit";
@@ -37,7 +39,11 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Your cart is empty." }, { status: 400 });
   }
   const quote = source === "order" ? quoteCart(items) : null;
-  const client = source === "tool-lead" ? findClientById(text(body.clientId, 80)) : undefined;
+  const clientId = source === "tool-lead" ? text(body.clientId, 80) : "";
+  const preset = findClientById(clientId);
+  const account = clientId && !preset ? await getAccount(clientId).catch(() => null) : null;
+  const notify =
+    account && isServing(accountStatus(account)) ? account.lead_email : preset?.licensed ? preset.leadEmail : undefined;
 
   const subject =
     source === "order"
@@ -54,12 +60,12 @@ export async function POST(req: Request) {
     company,
     subject,
     body: [quote ? describeQuote(quote) : "", text(body.message, 4000)].filter(Boolean).join("\n\n") || "-",
-    notify: client?.licensed ? client.leadEmail : undefined,
+    notify,
   });
 
   if (!delivered) {
     return NextResponse.json(
-      { error: `We could not receive this online. Please email ${client?.leadEmail ?? CONTACT_EMAIL}.` },
+      { error: `We could not receive this online. Please email ${notify ?? CONTACT_EMAIL}.` },
       { status: 503 }
     );
   }

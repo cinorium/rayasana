@@ -60,6 +60,12 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Client embeds have no site navigation to leave room for. */
+body:has([data-client-scope]):not(:has(header)) {
+  padding-bottom: 0;
+  min-height: 0;
+}
+
 /* Printable / PDF export layout */
 @media print {
   .no-print {
