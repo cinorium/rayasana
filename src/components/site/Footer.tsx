@@ -67,8 +67,9 @@ export function Footer() {
               </h2>
 
               <p className="max-w-xs text-sm leading-7 text-white/70">
-                Professional digital tools, calculators, and embeddable
-                estimators for home services, finance, property and legal businesses.
+                Rayasana is a product of Cinorium. We build embeddable calculators and
+                estimators that businesses add to their own websites. We do not provide
+                the underlying services or quotes ourselves.
               </p>
             </div>
 

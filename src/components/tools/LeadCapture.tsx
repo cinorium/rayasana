@@ -43,6 +43,38 @@ export function LeadCapture({
   const input =
     "w-full rounded-lg border border-[var(--ray-border)] bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--ray-accent)]";
 
+  // Demos only preview the form: Rayasana supplies tools and does not quote jobs.
+  if (!client.licensed) {
+    const company = client.branding.companyName;
+    const business = !company || company.startsWith("Rayasana") ? "your business" : company;
+    return (
+      <div
+        className="no-print mt-4 space-y-3 border border-dashed p-5"
+        style={{ borderColor: "var(--ray-border)", borderRadius: "var(--ray-radius)" }}
+      >
+        <p className="text-xs font-bold uppercase tracking-wide">Lead form preview</p>
+        <p className="text-sm font-semibold">Want {business} to confirm this estimate?</p>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3" aria-hidden="true">
+          {["Your name", "Email", "Phone (optional)"].map((label) => (
+            <input key={label} className={input} placeholder={label} disabled />
+          ))}
+        </div>
+        <p className="text-sm">
+          On your website, visitors use this form to send their details and estimate to you.
+        </p>
+        <a
+          href="/pricing"
+          target="_blank"
+          rel="noopener"
+          className="inline-block px-5 py-2.5 text-sm font-semibold"
+          style={{ backgroundColor: "var(--ray-primary)", color: "var(--ray-on-primary)", borderRadius: "var(--ray-radius-btn)" }}
+        >
+          Get this tool for your website
+        </a>
+      </div>
+    );
+  }
+
   return (
     <div
       className="no-print mt-4 border p-5"
