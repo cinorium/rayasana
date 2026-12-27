@@ -61,7 +61,7 @@ body {
 }
 
 /* Client embeds have no site navigation to leave room for. */
-body:has([data-client-scope]):not(:has(header)) {
+body:has([data-embed]) {
   padding-bottom: 0;
   min-height: 0;
 }

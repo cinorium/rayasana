@@ -34,11 +34,11 @@ export async function saveClientAction(form: FormData) {
   const color = text(form, "brand_color", 7);
 
   if (!company || !isEmail(contact_email) || !isEmail(lead_email) || !getProductBySlug(tool_slug)) {
-    redirect(`${back}?error=Company, tool and valid emails are required.`);
+    redirect(`${back}?error=${encodeURIComponent("Company, tool and valid emails are required.")}`);
   }
-  if (!["monthly", "annual", "lifetime"].includes(plan)) redirect(`${back}?error=Choose a plan.`);
+  if (!["monthly", "annual", "lifetime"].includes(plan)) redirect(`${back}?error=${encodeURIComponent("Choose a plan.")}`);
   // Without a domain anyone could copy the embed code onto another website.
-  if (domains.length === 0) redirect(`${back}?error=Enter the client's website, for example acme.com.`);
+  if (domains.length === 0) redirect(`${back}?error=${encodeURIComponent("Enter the client's website, for example acme.com.")}`);
 
   const pricing: Record<string, number> = {};
   const estimator = ESTIMATORS[tool_slug as EstimatorSlug];
@@ -84,11 +84,11 @@ export async function recordPaymentAction(form: FormData) {
   const period = text(form, "period", 10);
   const months = period === "lifetime" ? "lifetime" : Number(period);
   if (!Number.isFinite(amount) || amount < 0 || !(months === "lifetime" || [1, 3, 6, 12].includes(months))) {
-    redirect(`${back}?error=Enter a valid amount and period.`);
+    redirect(`${back}?error=${encodeURIComponent("Enter a valid amount and period.")}`);
   }
   // A stale or double-submitted form must not add a second period.
   if (text(form, "seen_paid_until", 10) !== (account.paid_until ?? "")) {
-    redirect(`${back}?error=This payment was already recorded, or the page was out of date. Check the history below.`);
+    redirect(`${back}?error=${encodeURIComponent("This payment was already recorded, or the page was out of date. Check the history below.")}`);
   }
 
   const covers_until = extendPaidUntil(account.paid_until, months);

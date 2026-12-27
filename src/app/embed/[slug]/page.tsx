@@ -18,7 +18,7 @@ export const dynamic = "force-dynamic";
 /** What the client's visitors see. It never mentions money or blames the client. */
 function Unavailable({ clientId }: { clientId: string }) {
   return (
-    <div className="p-4 text-center">
+    <div data-embed className="p-4 text-center">
       <EmbedResizeBridge />
       <p className="text-sm font-semibold">This estimate tool is temporarily unavailable.</p>
       <p className="mt-1 text-sm">Please contact the business directly.</p>
@@ -50,7 +50,7 @@ export default async function EmbedToolPage({ params, searchParams }: Props) {
   }
 
   return (
-    <div className="bg-transparent p-2 sm:p-4">
+    <div data-embed className="bg-transparent p-2 sm:p-4">
       <EmbedResizeBridge />
       {!clientConfig.licensed && (
         <p className="mb-2 rounded-lg bg-[#102D35] px-3 py-2 text-center text-xs font-semibold text-white">
