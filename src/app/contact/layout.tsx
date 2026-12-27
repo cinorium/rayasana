@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Submit a business or custom implementation inquiry for Rayasana digital tools, commercial licensing, and tailored client integrations.",
+    "Ask about a calculator for your website, installation help or a custom tool. Contact the Rayasana team.",
   alternates: { canonical: "/contact" },
 };
 

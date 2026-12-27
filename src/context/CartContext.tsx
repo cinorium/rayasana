@@ -1,10 +1,18 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { BillingPlan, CartItem } from "@/types/platform";
-import { parseCartItems, quoteCart, type Quote } from "@/config/pricing";
+import { parseCartItems, priceFor, quoteCart, type Quote } from "@/config/pricing";
+
+export interface CartNotice {
+  key: number;
+  title: string;
+  message: "Added to your cart" | "Plan updated";
+}
 
 interface CartContextValue {
+  notice: CartNotice | null;
+  dismissNotice: () => void;
   items: CartItem[];
   quote: Quote;
   isOpen: boolean;
@@ -22,6 +30,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [isOpen, setIsOpen] = useState(false);
   const [loaded, setLoaded] = useState(false);
+  const [notice, setNotice] = useState<CartNotice | null>(null);
+  const dismissNotice = useCallback(() => setNotice(null), []);
 
   useEffect(() => {
     try {
@@ -45,19 +55,29 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   const addItem = (kind: CartItem["kind"], slugOrId: string, billing: BillingPlan = "monthly") => {
     const id = `${kind}:${slugOrId}`;
+    const found = priceFor(kind, slugOrId, billing);
+    if (!found) return;
+    const exists = items.some((i) => i.id === id);
     setItems((prev) =>
-      prev.some((i) => i.id === id) ? prev : [...prev, { id, kind, slugOrId, billing, install: false }]
+      prev.some((i) => i.id === id)
+        ? prev.map((i) => (i.id === id ? { ...i, billing } : i))
+        : [...prev, { id, kind, slugOrId, billing, install: false }]
     );
-    setIsOpen(true);
+    setNotice({ key: Date.now(), title: found.title, message: exists ? "Plan updated" : "Added to your cart" });
   };
 
   return (
     <CartContext.Provider
       value={{
+        notice,
+        dismissNotice,
         items,
         quote,
         isOpen,
-        setIsOpen,
+        setIsOpen: (open) => {
+          if (open) setNotice(null);
+          setIsOpen(open);
+        },
         addItem,
         updateItem: (id, changes) =>
           setItems((prev) => prev.map((i) => (i.id === id ? { ...i, ...changes } : i))),

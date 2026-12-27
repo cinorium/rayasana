@@ -6,6 +6,8 @@ import { CartProvider } from "@/context/CartContext";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { CartPanel } from "@/components/site/CartPanel";
+import { CartToast } from "@/components/site/CartToast";
+import { JsonLd } from "@/components/site/JsonLd";
 import { isPrelaunchMode } from "@/lib/launch";
 
 const inter = Inter({
@@ -23,12 +25,13 @@ const fraunces = Fraunces({
 export const metadata: Metadata = {
   metadataBase: new URL("https://rayasana.cinorium.com"),
   title: {
-    default: "Rayasana | Intelligent Tools. Better Decisions.",
+    default: "Estimate Calculators for Business Websites | Rayasana",
     template: "%s | Rayasana",
   },
   description:
     "Embeddable estimators and calculators that capture leads for home services, finance, property and legal businesses. A Cinorium Product Brand.",
-  alternates: { canonical: "/" },
+  openGraph: { type: "website", siteName: "Rayasana", locale: "en_US" },
+  twitter: { card: "summary_large_image" },
   robots: isPrelaunchMode()
     ? {
         index: false,
@@ -62,11 +65,22 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${fraunces.variable}`}>
       <body className="flex flex-col min-h-screen antialiased">
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            name: "Rayasana",
+            url: "https://rayasana.cinorium.com",
+            logo: "https://rayasana.cinorium.com/brand/rayasana-mark-square.svg",
+            parentOrganization: { "@type": "Organization", name: "Cinorium", url: "https://cinorium.com" },
+          }}
+        />
         <CartProvider>
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />
           <CartPanel />
+          <CartToast />
         </CartProvider>
       </body>
     </html>

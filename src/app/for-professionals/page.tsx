@@ -3,9 +3,9 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "For Professionals",
+  title: "Lead Generation Tools for Professionals",
   description:
-    "How US lenders, real estate brokerages, and law firms deploy Rayasana tools to educate clients and capture qualified consultations.",
+    "How contractors, lenders, brokerages and law firms use estimate calculators on their websites to capture qualified leads.",
   alternates: { canonical: "/for-professionals" },
 };
 

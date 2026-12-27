@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About",
+  title: "About Rayasana",
   description:
-    "Rayasana is a professional digital tools and software brand owned by Cinorium, serving home services, finance, property and legal businesses.",
+    "Rayasana is a Cinorium product brand building embeddable estimate calculators for service businesses.",
   alternates: { canonical: "/about" },
 };
 

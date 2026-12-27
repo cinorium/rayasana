@@ -9,6 +9,8 @@ type Props = {
   searchParams: Promise<{ client?: string }>;
 };
 
+export const metadata = { title: "Embedded tool", robots: { index: false, follow: false } };
+
 export default async function EmbedToolPage({ params, searchParams }: Props) {
   const { slug } = await params;
   const { client: clientId } = await searchParams;

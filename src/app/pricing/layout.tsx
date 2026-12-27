@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Pricing",
+  title: "Pricing for Estimate Calculators",
   description:
-    "Explore Rayasana starting license tiers, customization options, and multi-tool industry bundles for Finance, Property, and Legal businesses.",
+    "Monthly, yearly and one-time pricing for embeddable estimate calculators: HVAC, roofing, solar, mortgage, legal fee and more.",
   alternates: { canonical: "/pricing" },
 };
 

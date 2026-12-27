@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const meta = INDUSTRY_METADATA[industry as IndustrySlug];
   if (!meta) return { title: "Solution Not Found" };
   return {
-    title: `${meta.name} Software Solutions`,
+    title: `${meta.name} Calculators & Estimate Tools`,
     description: meta.description,
     alternates: { canonical: `/solutions/${meta.slug}` },
   };

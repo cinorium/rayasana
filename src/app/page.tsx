@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PRODUCT_CATALOG, INDUSTRY_METADATA } from "@/config/catalog";
 import { PageHero } from "@/components/site/PageHero";
 import { ToolCard } from "@/components/site/ToolCard";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const steps = [
   ["1", "Try the demo", "Open any tool and use it exactly as your customers would."],

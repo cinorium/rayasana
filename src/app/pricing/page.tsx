@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { PRODUCT_CATALOG } from "@/config/catalog";
 import { BUNDLES, INSTALL_PRICE, PLAN_LABELS, planPrice, priceFor } from "@/config/pricing";
-import { useCart } from "@/context/CartContext";
+import { CartButton } from "@/components/site/CartButton";
 import { PageHero } from "@/components/site/PageHero";
 import { formatCurrency } from "@/lib/format";
 import type { BillingPlan } from "@/types/platform";
@@ -14,7 +14,6 @@ const button =
   "cursor-pointer rounded-lg bg-[var(--ray-primary)] px-4 py-2 text-xs font-semibold text-[var(--ray-on-primary)]";
 
 export default function PricingPage() {
-  const { addItem } = useCart();
   const [billing, setBilling] = useState<BillingPlan>("monthly");
 
   return (
@@ -51,7 +50,7 @@ export default function PricingPage() {
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-xl font-bold">{formatCurrency(priceFor("bundle", bundle.id, billing)?.price ?? 0)}<span className="text-xs font-normal">{SUFFIX[billing]}</span></span>
-                  <button type="button" className={button} onClick={() => addItem("bundle", bundle.id, billing)}>Choose</button>
+                  <CartButton kind="bundle" slugOrId={bundle.id} billing={billing} className={button} label="Choose" />
                 </div>
               </div>
             ))}
@@ -70,7 +69,7 @@ export default function PricingPage() {
                 </div>
                 <div className="flex items-center justify-between border-t border-[var(--ray-border)] pt-3">
                   <span className="font-bold">{formatCurrency(planPrice(p.monthlyPrice, p.baseLicensePrice, billing))}<span className="text-xs font-normal">{SUFFIX[billing]}</span></span>
-                  <button type="button" className={button} onClick={() => addItem("product", p.slug, billing)}>Add to cart</button>
+                  <CartButton kind="product" slugOrId={p.slug} billing={billing} className={button} label="Add to cart" />
                 </div>
               </div>
             ))}

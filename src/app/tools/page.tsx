@@ -4,9 +4,9 @@ import { PageHero } from "@/components/site/PageHero";
 import { ToolCard } from "@/components/site/ToolCard";
 
 export const metadata: Metadata = {
-  title: "Estimate Tools & Calculators",
+  title: "Embeddable Calculators & Estimators",
   description:
-    "Embeddable estimators for home services, mortgage, property and legal businesses. Try every demo free.",
+    "Try free demos of HVAC, roofing, solar, EV charger, water heater, mortgage, refinance, property and legal fee calculators.",
   alternates: { canonical: "/tools" },
 };
 

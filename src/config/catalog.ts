@@ -1,4 +1,4 @@
-import type { IndustrySlug, ProductCatalogItem, ProductSlug } from "@/types/platform";
+import type { IndustrySlug, ProductCatalogItem, ProductSlug, ProductFaq } from "@/types/platform";
 
 type NewTool = [
   slug: ProductSlug,
@@ -42,6 +42,16 @@ const NEW_TOOLS: NewTool[] = [
     ["Debt-to-income based", "Includes property tax and insurance", "Captures buyers before they apply"]],
 ];
 
+const METHODS: Partial<Record<ProductSlug, ProductFaq>> = {
+  "hvac-estimator": { question: "How is the system size estimated?", answer: "Area is divided by a climate factor (about 500 to 700 sq ft per ton), adjusted for insulation and rounded to the nearest half ton between 1.5 and 5 tons. It is a rule of thumb, not a Manual J calculation." },
+  "roofing-estimator": { question: "How are roofing squares calculated?", answer: "Home footprint is multiplied by a pitch factor and a 10% waste allowance, then divided by 100. One square covers 100 sq ft of roof." },
+  "solar-savings-estimator": { question: "How is solar payback calculated?", answer: "The monthly bill and electricity rate give yearly usage. System size comes from peak sun hours with 80% system efficiency, and simple payback is net cost divided by first-year savings." },
+  "ev-charger-estimator": { question: "What affects EV charger installation cost?", answer: "Charger hardware, labor, the wire run from the panel, a panel upgrade if needed, trenching to a detached garage and the permit." },
+  "water-heater-estimator": { question: "What size water heater is suggested?", answer: "40 gallons for up to two people, 50 gallons for three or four, and 75 gallons for larger households. Tankless options are shown as a flow rate range." },
+  "refinance-calculator": { question: "How is the refinance break-even point calculated?", answer: "Closing costs are divided by the monthly principal and interest savings, giving the number of months needed to recover them." },
+  "home-affordability-calculator": { question: "How is the maximum home price calculated?", answer: "The debt-to-income limit sets a monthly housing budget after existing debts. The price is the highest one whose loan payment, property tax and insurance fit that budget." },
+};
+
 const NEW_PRODUCTS: ProductCatalogItem[] = NEW_TOOLS.map(
   ([slug, shortName, title, industry, monthlyPrice, baseLicensePrice, summary, keyFeatures]) => ({
     slug,
@@ -68,6 +78,7 @@ const NEW_PRODUCTS: ProductCatalogItem[] = NEW_TOOLS.map(
     customizationOptions: ["Your prices and defaults", "Your brand colors and name", "Your lead email address"],
     relatedSlugs: [],
     faqs: [
+      METHODS[slug]!,
       { question: "Are these our real prices?", answer: "The demo uses editable sample rates. Your licensed version uses the rates you give us." },
       { question: "Is the result a binding quote?", answer: "No. Every result is labelled as an estimate that needs confirmation." },
     ],
